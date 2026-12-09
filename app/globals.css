@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/*
+  Control Room design tokens, mapped from the design system
+  (https://claude.ai/artifact/LqGudgyYvvDgUDVTKwizBH) to Tailwind v4 theme variables.
+  Rule: grey is normal, colour means something (ISA-101).
+*/
+@theme {
+  --color-well: #0f1216;          /* bg-000: recessed wells, the trace */
+  --color-ground: #14181d;        /* bg-100: page ground */
+  --color-panel: #1a1f25;         /* bg-200: panels */
+  --color-raised: #232931;        /* bg-300: hover, tags */
+  --color-line: #2a3139;          /* line-100: hairlines */
+  --color-line-strong: #3a434e;   /* line-200: grid, rails */
+  --color-control: #66727f;       /* line-300: control borders, 3:1 */
+  --color-ink: #e9edf1;           /* ink-100 */
+  --color-ink-muted: #a9b3bd;     /* ink-200 */
+  --color-ink-subtle: #8c97a3;    /* ink-300 */
+  --color-signal: #4fd8f5;        /* live and interactive */
+  --color-signal-strong: #84e6fa;
+  --color-signal-tint: #173640;
+  --color-on-signal: #06222a;
+  --color-attention: #f2b544;     /* once per screen */
+  --color-nominal: #5fd38d;       /* running */
+  --color-alarm: #ff6b6b;         /* real errors only */
+
+  --font-sans: var(--font-recursive), ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+}
+
+/* Recursive's MONO axis: the same family switches to its machine voice for data. */
+@utility mono {
+  font-variation-settings: "MONO" 1, "CASL" 0;
+  font-variant-numeric: tabular-nums;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  font-variation-settings: "MONO" 0, "CASL" 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
