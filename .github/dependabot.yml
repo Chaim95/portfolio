@@ -20,6 +20,10 @@ updates:
       # TypeScript 7 is not yet supported by typescript-eslint, which eslint-config-next uses.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
+      # ESLint 10 installs, but eslint-plugin-import and eslint-plugin-jsx-a11y (from
+      # eslint-config-next) declare support only up to ESLint 9. Wait for them.
+      - dependency-name: eslint
+        update-types: ["version-update:semver-major"]
     groups:
       next-and-react:
         patterns:
