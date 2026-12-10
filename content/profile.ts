@@ -12,6 +12,7 @@ export const profile: Profile = {
   location: "Beit Shemesh, Israel",
   languages: ["Hebrew", "English"],
   email: "95chaim@gmail.com",
+  cv: "/cv/Chaim-Ashkenazi-CV.pdf",
   links: {
     github: "https://github.com/Chaim95",
     linkedin: "https://www.linkedin.com/in/chaim-ashkenazi-b28ba9226",

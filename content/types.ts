@@ -11,6 +11,8 @@ export type Profile = {
   location: string;
   languages: string[];
   email: string;
+  /** Path of the downloadable CV, a version without the phone number. */
+  cv: string;
   links: {
     github: string;
     linkedin: string;
