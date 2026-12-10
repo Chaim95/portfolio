@@ -1,11 +1,12 @@
 # Keeps package-lock.json in step with package.json.
-# When package.json changes on main, this job resolves the exact dependency
-# versions and commits the lockfile back, so every build installs the same tree.
+# When package.json changes on any branch, this job resolves the exact dependency
+# versions and commits the lockfile back to that branch, so every build installs
+# the same tree. Dependabot updates the lockfile itself, so its branches are skipped.
 name: Lockfile
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
     paths:
       - package.json
       - .github/workflows/lockfile.yml
@@ -20,6 +21,7 @@ concurrency:
 
 jobs:
   update:
+    if: github.actor != 'dependabot[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
