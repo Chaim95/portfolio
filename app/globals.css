@@ -66,9 +66,20 @@
     opacity: 0.9;
   }
 
+  /* Scan lines: fine and faint, like a monitor's, never bars. Denser on the phone thumbnail. */
   .camera-feed::after {
     z-index: 2;
-    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.22) 0 1px, transparent 1px 4px);
+    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 2px);
+  }
+
+  @media (width >= 40rem) {
+    .camera-feed::after {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 0.18) 0 1px,
+        transparent 1px 3px
+      );
+    }
   }
 
   .camera-feed:hover img {
