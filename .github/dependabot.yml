@@ -1,4 +1,6 @@
 # Weekly dependency updates as pull requests, each checked by CI before merge.
+# Groups carry only minor and patch updates, which should be safe to merge once CI
+# is green. Major updates come as one pull request each, to be read and judged alone.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -11,6 +13,13 @@ updates:
     open-pull-requests-limit: 5
     commit-message:
       prefix: "chore(deps)"
+    ignore:
+      # Types must match the Node.js runtime (22.x, see .nvmrc).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # TypeScript 7 is not yet supported by typescript-eslint, which eslint-config-next uses.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       next-and-react:
         patterns:
@@ -20,8 +29,10 @@ updates:
           - react-dom
           - "@types/react"
           - "@types/react-dom"
+        update-types: [minor, patch]
       tooling:
         dependency-type: development
+        update-types: [minor, patch]
         exclude-patterns:
           - eslint-config-next
           - "@types/react"
