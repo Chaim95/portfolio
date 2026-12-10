@@ -16,14 +16,16 @@ export function ButtonLink({
   href,
   variant = "primary",
   download,
+  className: extraClassName = "",
   children,
 }: {
   href: string;
   variant?: Variant;
   download?: boolean;
+  className?: string;
   children: ReactNode;
 }) {
-  const className = `inline-flex h-11 items-center gap-2 rounded-sm px-4 text-base font-medium transition-colors duration-150 ${variantClass[variant]}`;
+  const className = `inline-flex h-11 items-center justify-center gap-2 rounded-sm px-4 text-base font-medium transition-colors duration-150 ${variantClass[variant]} ${extraClassName}`;
 
   // Routes inside the app go through next/link for client-side navigation.
   if (href.startsWith("/") && !download) {

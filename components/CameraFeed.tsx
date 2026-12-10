@@ -10,7 +10,7 @@ export function CameraFeed({ alt, className = "" }: { alt: string; className?: s
       <Image
         src={photo}
         alt={alt}
-        sizes="(min-width: 640px) 320px, 112px"
+        sizes="(min-width: 640px) 320px, 72px"
         loading="eager"
         fetchPriority="high"
         className="block size-full object-cover"

@@ -18,12 +18,16 @@ export function SiteHeader() {
       </a>
       <nav
         aria-label="Main"
-        className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-8 gap-y-1 px-4 py-2 sm:px-12"
+        className="mx-auto flex max-w-[1200px] items-center gap-x-8 px-4 py-1 sm:px-12 sm:py-2"
       >
-        <a href="#top" className="py-2 text-lg font-semibold tracking-tight text-ink">
+        {/* On phones the hero shows the name right below, so the bar keeps only the sections. */}
+        <a
+          href="#top"
+          className="hidden py-2 text-lg font-semibold tracking-tight text-ink sm:block"
+        >
           {profile.name}
         </a>
-        <ul className="flex flex-wrap gap-x-6 text-[15px] sm:ml-auto">
+        <ul className="flex gap-x-5 text-[15px] sm:ml-auto sm:gap-x-6">
           {sections.map((section) => (
             <li key={section.id}>
               <a
