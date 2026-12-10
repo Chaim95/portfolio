@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { CameraFeed } from "@/components/CameraFeed";
+import { Instruments } from "@/components/instruments/Instruments";
 import { StatusChip } from "@/components/StatusChip";
 import { profile } from "@/content/profile";
 
@@ -53,6 +54,7 @@ export function Hero() {
           </div>
         </div>
       </div>
+      <Instruments />
     </section>
   );
 }

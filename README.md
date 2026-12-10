@@ -22,7 +22,8 @@ Requires Node.js 22 (pinned in `.nvmrc` and in `package.json` engines, which Ver
 npm install            # also installs the Git pre-commit hook
 npm run dev            # http://localhost:3000
 npm run build          # production build
-npm run check          # type check, lint and formatting, as CI runs them
+npm test               # unit tests (Vitest)
+npm run check          # type check, lint, tests and formatting, as CI runs them
 npm run format         # fix formatting
 ```
 
@@ -32,7 +33,7 @@ npm run format         # fix formatting
 2. Commit with [Conventional Commits](https://www.conventionalcommits.org) (`feat:`, `fix:`, `chore:`).
    A pre-commit hook runs ESLint and Prettier on the staged files.
 3. Open a pull request. Two things run on it:
-   - **CI** (GitHub Actions): type check, lint, formatting and a production build. The `Checks` job must pass before merging.
+   - **CI** (GitHub Actions): type check, lint, unit tests, formatting and a production build. The `Checks` job must pass before merging.
    - **Vercel** builds a preview and comments with its URL.
 4. Merge to `main`. Vercel builds and serves it at the production domain.
 
@@ -49,7 +50,9 @@ app/
 components/       Panel, StatusChip, ButtonLink, TagList, header and status bar
   sections/       one component per page section
 content/          everything the site says, as typed data (edit text here)
-lib/              build information from Vercel's environment variables
+  instruments/    the live readings: oscilloscope, page load, edge region (client components)
+lib/              build information, ring buffer, edge regions (with *.test.ts beside them)
+app/api/edge/     route handler: which Vercel edge region served the visitor
 assets/           images imported by components (optimised by next/image)
 public/           static files served as they are
   cv/             the downloadable CV (a version without the phone number)
