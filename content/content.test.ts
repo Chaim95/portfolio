@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { experience } from "./experience";
+import { journey } from "./journey";
 import { profile } from "./profile";
 import { projects } from "./projects";
 import { skills } from "./skills";
@@ -32,9 +33,17 @@ describe("projects", () => {
   });
 });
 
+describe("journey", () => {
+  it("has between three and eight stops with unique ids", () => {
+    expect(journey.length).toBeGreaterThanOrEqual(3);
+    expect(journey.length).toBeLessThanOrEqual(8);
+    expect(new Set(journey.map((step) => step.id)).size).toBe(journey.length);
+  });
+});
+
 describe("privacy", () => {
   it("never publishes a phone number", () => {
-    const everything = JSON.stringify({ profile, experience, projects, skills });
+    const everything = JSON.stringify({ profile, experience, projects, skills, journey });
     // Seven or more digits in a row, allowing spaces, dashes and a leading +.
     expect(everything).not.toMatch(/\+?\d(?:[\s-]?\d){6,}/);
   });

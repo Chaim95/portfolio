@@ -49,6 +49,7 @@ app/
   globals.css     Tailwind import and design tokens
 components/       Panel, StatusChip, ButtonLink, TagList, header and status bar
   sections/       one component per page section
+  journey/        the scroll-driven "From sensor to screen" story (client component)
 content/          everything the site says, as typed data (edit text here)
 content/*.test.ts checks on the content itself (order, links, no phone numbers)
 lib/              build information from Vercel's environment variables

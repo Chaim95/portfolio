@@ -51,3 +51,13 @@ export type SkillGroup = {
   name: string;
   items: string[];
 };
+
+export type JourneyStep = {
+  id: string;
+  /** Short name of the stop, shown on the diagram. */
+  station: string;
+  /** The technology at that stop. */
+  tech: string;
+  title: string;
+  body: string;
+};
