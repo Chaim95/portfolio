@@ -43,10 +43,14 @@ Dependabot opens weekly pull requests for dependency updates, which go through t
 
 ```
 app/
-  layout.tsx    root layout: font, metadata, <html> and <body>
-  page.tsx      the home page
-  globals.css   Tailwind import and design tokens
-public/         static files served as they are
+  layout.tsx      root layout: font, metadata, <html> and <body>
+  page.tsx        the home page: composes the sections
+  globals.css     Tailwind import and design tokens
+components/       Panel, StatusChip, ButtonLink, TagList, header and status bar
+  sections/       one component per page section
+content/          everything the site says, as typed data (edit text here)
+lib/              build information from Vercel's environment variables
+public/           static files served as they are
 ```
 
 ## Design
