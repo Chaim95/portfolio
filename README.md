@@ -15,7 +15,7 @@ colour only where it means something, and numbers that are actually measured.
 
 ## Run it locally
 
-Requires Node.js 20.9 or newer (`.nvmrc` pins 22).
+Requires Node.js 22 (pinned in `.nvmrc` and in `package.json` engines, which Vercel reads).
 
 ```bash
 npm install
