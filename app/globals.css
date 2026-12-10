@@ -30,6 +30,69 @@
   --radius-md: 8px;
 }
 
+/*
+  Camera feed: the profile photo as a monitor feed. A signal-tinted duotone
+  (grayscale image multiplied over the signal colour, shadows lifted to the
+  well colour) with scan lines. Hover settles it into the real photo.
+*/
+@layer components {
+  .camera-feed {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background-color: var(--color-signal);
+  }
+
+  .camera-feed img {
+    mix-blend-mode: multiply;
+    filter: grayscale(1) contrast(1.15) brightness(0.95);
+    transition: filter 400ms ease;
+  }
+
+  .camera-feed::before,
+  .camera-feed::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 400ms ease;
+  }
+
+  .camera-feed::before {
+    z-index: 1;
+    background-color: var(--color-well);
+    mix-blend-mode: lighten;
+    opacity: 0.9;
+  }
+
+  /* Scan lines: fine and faint, like a monitor's, never bars. Denser on the phone thumbnail. */
+  .camera-feed::after {
+    z-index: 2;
+    background: repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.14) 0 1px, transparent 1px 2px);
+  }
+
+  @media (width >= 40rem) {
+    .camera-feed::after {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgb(0 0 0 / 0.18) 0 1px,
+        transparent 1px 3px
+      );
+    }
+  }
+
+  .camera-feed:hover img {
+    filter: none;
+    mix-blend-mode: normal;
+  }
+
+  .camera-feed:hover::before,
+  .camera-feed:hover::after {
+    opacity: 0;
+  }
+}
+
 /* Recursive's MONO axis: the same family switches to its machine voice for data. */
 @utility mono {
   font-variation-settings:

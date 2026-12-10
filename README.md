@@ -50,7 +50,9 @@ components/       Panel, StatusChip, ButtonLink, TagList, header and status bar
   sections/       one component per page section
 content/          everything the site says, as typed data (edit text here)
 lib/              build information from Vercel's environment variables
+assets/           images imported by components (optimised by next/image)
 public/           static files served as they are
+  cv/             the downloadable CV (a version without the phone number)
 ```
 
 ## Design
