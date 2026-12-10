@@ -50,9 +50,8 @@ app/
 components/       Panel, StatusChip, ButtonLink, TagList, header and status bar
   sections/       one component per page section
 content/          everything the site says, as typed data (edit text here)
-  instruments/    the live readings: oscilloscope, page load, edge region (client components)
-lib/              build information, ring buffer, edge regions (with *.test.ts beside them)
-app/api/edge/     route handler: which Vercel edge region served the visitor
+content/*.test.ts checks on the content itself (order, links, no phone numbers)
+lib/              build information from Vercel's environment variables
 assets/           images imported by components (optimised by next/image)
 public/           static files served as they are
   cv/             the downloadable CV (a version without the phone number)
