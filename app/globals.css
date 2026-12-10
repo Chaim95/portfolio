@@ -93,6 +93,154 @@
   }
 }
 
+/*
+  "From sensor to screen" motion. Each stop's diagram loops while it is shown;
+  the reduced-motion rule below turns all of it off, leaving still diagrams.
+*/
+@layer components {
+  .journey-visual {
+    animation: journey-fade 400ms ease-out both;
+  }
+
+  .journey-anim {
+    animation-duration: 2.4s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-fill-mode: both;
+    transform-box: fill-box;
+  }
+
+  .journey-travel {
+    animation-name: journey-travel;
+  }
+
+  .journey-drop {
+    animation-name: journey-drop;
+  }
+
+  .journey-flow {
+    animation-name: journey-flow;
+    animation-duration: 1.2s;
+    animation-timing-function: linear;
+  }
+
+  .journey-blink {
+    animation-name: journey-blink;
+  }
+
+  .journey-work {
+    animation-name: journey-work;
+    transform-origin: left center;
+  }
+
+  .journey-write {
+    animation-name: journey-write;
+  }
+
+  .journey-draw {
+    animation-name: journey-draw;
+    stroke-dasharray: 400;
+  }
+
+  .journey-paused * {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes journey-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@keyframes journey-travel {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+@keyframes journey-drop {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    transform: translate(var(--dx), 0);
+    opacity: 1;
+  }
+  75%,
+  100% {
+    transform: translate(var(--dx), 56px);
+    opacity: 0;
+  }
+}
+
+@keyframes journey-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes journey-blink {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes journey-work {
+  0% {
+    transform: scaleX(0.05);
+  }
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes journey-write {
+  0%,
+  10% {
+    fill-opacity: 0.12;
+  }
+  30%,
+  70% {
+    fill-opacity: 1;
+  }
+  100% {
+    fill-opacity: 0.12;
+  }
+}
+
+@keyframes journey-draw {
+  0% {
+    stroke-dashoffset: 400;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Recursive's MONO axis: the same family switches to its machine voice for data. */
 @utility mono {
   font-variation-settings:
