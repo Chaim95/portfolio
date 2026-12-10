@@ -28,8 +28,8 @@ export default function Home() {
             Chaim Ashkenazi
           </h1>
           <p className="max-w-prose text-lg text-ink-muted">
-            Software engineer building real-time C++ services. This site is being built in the
-            open, one pull request at a time.
+            Software engineer building real-time C++ services. This site is being built in the open,
+            one pull request at a time.
           </p>
 
           <dl className="mt-2 grid gap-4 border-t border-line pt-6 sm:grid-cols-3">
